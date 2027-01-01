@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel dos Noivos — Carolina & Luiz</title>
+    <link rel="icon" type="image/png" href="assets/LogoCLtransparente.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: {
+                            dark: '#1A4D5B',
+                            DEFAULT: '#046C78',
+                            soft: '#e7f1f3',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8822',
+                        },
+                        sand: '#D1B394',
+                        cream: '#E9DECB',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-teal-dark font-sans p-4 sm:p-8 min-h-screen">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-8 mb-8 border-b border-cream gap-4">
+            <div class="flex items-center gap-4">
+                <img src="assets/LogoCLtransparente.png" alt="Logotipo C & L com ramos dourados" class="h-16 sm:h-20 w-auto object-contain">
+                <div>
+                    <a href="index.html" class="text-xs uppercase tracking-widest text-gold-dark font-bold hover:underline flex items-center gap-1.5 mb-1">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar ao Site do Casamento
+                    </a>
+                    <h1 class="text-2xl sm:text-3xl font-serif font-bold text-teal-dark">Painel dos Noivos • Carolina & Luiz</h1>
+                    <p class="text-xs text-teal-dark/60 mt-0.5">Capela de Santa Marta e Santo Amaro (Loureira) • 24 de Junho de 2028</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="exportToCSV()" class="bg-teal hover:bg-teal-dark text-white text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-sm font-semibold">
+                    <i data-lucide="download" class="w-4 h-4 text-gold"></i> Exportar CSV (Excel)
+                </button>
+                <button onclick="clearAllData()" class="border border-red-200 text-red-600 hover:bg-red-50 text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Limpar Dados
+                </button>
+            </div>
+        </div>
+
+        <!-- Métricas Rápidas -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-sand/30">
+                <span class="text-xs font-semibold text-teal-dark/60 uppercase tracking-wider">Confirmados (Sim)</span>
+                <p id="totalAttending" class="text-3xl font-serif font-bold text-teal mt-2">0</p>
+                <span class="text-[11px] text-teal-dark/50">Titulares com presença garantida</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-sand/30">
+                <span class="text-xs font-semibold text-teal-dark/60 uppercase tracking-wider">Acompanhantes</span>
+                <p id="totalCompanions" class="text-3xl font-serif font-bold text-teal-dark mt-2">0</p>
+                <span class="text-[11px] text-teal-dark/50">Total de convidados adicionais</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-sand/30">
+                <span class="text-xs font-semibold text-teal-dark/60 uppercase tracking-wider">Total de Lugares</span>
+                <p id="grandTotal" class="text-3xl font-serif font-bold text-gold-dark mt-2">0</p>
+                <span class="text-[11px] text-teal-dark/50">Cálculo estimado para a recepção</span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-sand/30">
+                <span class="text-xs font-semibold text-teal-dark/60 uppercase tracking-wider">Declinaram (Não)</span>
+                <p id="totalDeclined" class="text-3xl font-serif font-bold text-gray-400 mt-2">0</p>
+                <span class="text-[11px] text-teal-dark/50">Não poderão comparecer</span>
+            </div>
+        </div>
+
+        <!-- Tabela de Confirmações -->
+        <div class="bg-white rounded-2xl shadow-sm border border-sand/30 overflow-hidden mb-12">
+            <div class="p-5 border-b border-cream flex items-center justify-between">
+                <h2 class="text-xl font-serif font-bold text-teal-dark">Lista de Confirmações (RSVP)</h2>
+                <span id="entriesCount" class="text-xs text-teal-dark/60 font-semibold">0 registros</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-teal-soft text-teal-dark text-xs uppercase tracking-wider border-b border-cream">
+                        <tr>
+                            <th class="py-3.5 px-4 font-bold">Convidado</th>
+                            <th class="py-3.5 px-4 font-bold">Status</th>
+                            <th class="py-3.5 px-4 font-bold">Adultos</th>
+                            <th class="py-3.5 px-4 font-bold">Nomes Adultos</th>
+                            <th class="py-3.5 px-4 font-bold">Crianças</th>
+                            <th class="py-3.5 px-4 font-bold">Nomes Crianças</th>
+                            <th class="py-3.5 px-4 font-bold">Bebês</th>
+                            <th class="py-3.5 px-4 font-bold">Nomes Bebês</th>
+                            <th class="py-3.5 px-4 font-bold whitespace-nowrap">Telemóvel / WhatsApp</th>
+                            <th class="py-3.5 px-4 font-bold">Restrições Alimentares</th>
+                            <th class="py-3.5 px-4 font-bold">Mensagem</th>
+                            <th class="py-3.5 px-4 font-bold">Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rsvpTableBody" class="divide-y divide-gray-100">
+                        <!-- JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyTableAlert" class="p-8 text-center text-teal-dark/50 text-sm hidden">
+                Nenhuma confirmação registrada ainda. As respostas enviadas no site aparecerão aqui instantaneamente!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAdminData();
+            if (window.lucide) lucide.createIcons();
+        });
+
+        function loadAdminData() {
+            const data = JSON.parse(localStorage.getItem('casamento_rsvps') || '[]');
+            const tbody = document.getElementById('rsvpTableBody');
+            const emptyAlert = document.getElementById('emptyTableAlert');
+            const entriesCount = document.getElementById('entriesCount');
+
+            let attendingCount = 0;
+            let companionsCount = 0;
+            let declinedCount = 0;
+
+            if (data.length === 0) {
+                tbody.innerHTML = '';
+                emptyAlert.classList.remove('hidden');
+                entriesCount.innerText = '0 registros';
+            } else {
+                emptyAlert.classList.add('hidden');
+                entriesCount.innerText = `${data.length} registro(s)`;
+
+                tbody.innerHTML = data.map(item => {
+                    if (item.attending) {
+                        attendingCount += 1;
+                        companionsCount += (item.adultsCount || 0) + (item.childrenCount || 0) + (item.babiesCount || 0) || (item.guestsCount || 0);
+                    } else {
+                        declinedCount += 1;
+                    }
+
+                    const formattedDate = new Date(item.timestamp).toLocaleDateString('pt-PT', {
+                        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    });
+
+                    return `
+                        <tr class="hover:bg-cream-pure transition">
+                            <td class="py-3 px-4 font-medium text-teal-dark">${escapeStr(item.name)}</td>
+                            <td class="py-3 px-4">
+                                ${item.attending 
+                                    ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800">Confirmado</span>' 
+                                    : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">Não vai</span>'}
+                            </td>
+                            <td class="py-3 px-4 text-teal-dark/80">
+                                ${item.adultsCount > 0
+                                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-soft text-teal-dark">${item.adultsCount} adulto(s)</span>`
+                                    : '<span class="text-teal-dark/40 text-xs">0</span>'}
+                            </td>
+                            <td class="py-3 px-4 text-teal-dark/80 text-xs">
+                                ${item.adultsNames && item.adultsNames.length > 0
+                                    ? item.adultsNames.map((n, i) => `<span class="block">${i+1}. ${escapeStr(n || '—')}</span>`).join('')
+                                    : '—'}
+                            </td>
+                            <td class="py-3 px-4 text-teal-dark/80">
+                                ${item.childrenCount > 0
+                                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-gold-light text-teal-dark">${item.childrenCount} criança(s)</span>`
+                                    : '<span class="text-teal-dark/40 text-xs">0</span>'}
+                            </td>
+                            <td class="py-3 px-4 text-teal-dark/80 text-xs">
+                                ${item.childrenNames && item.childrenNames.length > 0
+                                    ? item.childrenNames.map((n, i) => `<span class="block">${i+1}. ${escapeStr(n || '—')}</span>`).join('')
+                                    : '—'}
+                            </td>
+                            <td class="py-3 px-4 text-teal-dark/80">
+                                ${item.babiesCount > 0
+                                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-cream text-teal-dark">${item.babiesCount} bebê(s)</span>`
+                                    : '<span class="text-teal-dark/40 text-xs">0</span>'}
+                            </td>
+                            <td class="py-3 px-4 text-teal-dark/80 text-xs">
+                                ${item.babiesNames && item.babiesNames.length > 0
+                                    ? item.babiesNames.map((n, i) => `<span class="block">${i+1}. ${escapeStr(n || '—')}</span>`).join('')
+                                    : '—'}
+                            </td>
+                            <td class="py-3 px-4 text-teal-dark/80 whitespace-nowrap">${escapeStr(item.phone || '-')}</td>
+                            <td class="py-3 px-4 text-teal-dark/80">${escapeStr(item.diet || '-')}</td>
+                            <td class="py-3 px-4 text-teal-dark/80 max-w-xs truncate" title="${escapeStr(item.message || '')}">${escapeStr(item.message || '-')}</td>
+                            <td class="py-3 px-4 text-xs text-teal-dark/50 whitespace-nowrap">${formattedDate}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('totalAttending').innerText = attendingCount;
+            document.getElementById('totalCompanions').innerText = companionsCount;
+            document.getElementById('grandTotal').innerText = attendingCount + companionsCount;
+            document.getElementById('totalDeclined').innerText = declinedCount;
+        }
+
+        function exportToCSV() {
+            const data = JSON.parse(localStorage.getItem('casamento_rsvps') || '[]');
+            if (data.length === 0) {
+                alert('Não há confirmações para exportar ainda.');
+                return;
+            }
+
+            let csv = '\uFEFFNome;Status;Adultos;Nomes Adultos;Criancas;Nomes Criancas;Bebes;Nomes Bebes;Total Acomp.;Telemovel;Email;Restricao Alimentar;Mensagem;Data\n';
+            data.forEach(row => {
+                const adultsNames = (row.adultsNames || []).join(' | ');
+                const childrenNames = (row.childrenNames || []).join(' | ');
+                const babiesNames = (row.babiesNames || []).join(' | ');
+                const totalGuests = (row.adultsCount || 0) + (row.childrenCount || 0) + (row.babiesCount || 0) || row.guestsCount || 0;
+                csv += `"${row.name}";"${row.attending ? 'Sim' : 'Não'}";"${row.adultsCount || 0}";"${adultsNames}";"${row.childrenCount || 0}";"${childrenNames}";"${row.babiesCount || 0}";"${babiesNames}";"${totalGuests}";"${row.phone || ''}";"${row.email || ''}";"${row.diet || ''}";"${(row.message || '').replace(/"/g, '""')}";"${row.timestamp}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `confirmacoes-carolina-luiz-${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearAllData() {
+            if (confirm('Tem certeza de que deseja apagar todas as respostas de RSVP salvas?')) {
+                localStorage.removeItem('casamento_rsvps');
+                loadAdminData();
+            }
+        }
+
+        function escapeStr(text) {
+            return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164650">
+  <meta name="description" content="Planeador de casamento Carolina & Luiz: orçamento, tarefas, convidados, fornecedores e mesas. Os seus dados ficam neste dispositivo.">
+  <title>Planeador de Casamento | Carolina & Luiz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view-link="dashboard" aria-label="Ir ao painel inicial">
+        <img class="brand-logo" src="assets/LogoCLtransparente_gold.png" alt="">
+        <span class="brand-copy"><strong>Carolina & Luiz</strong><small>PLANEADOR DE CASAMENTO</small></span>
+      </a>
+      <div class="side-label">ORGANIZAÇÃO</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view-link="dashboard"><span class="nav-icon">⌂</span>Painel geral</button>
+        <button class="nav-link" data-view-link="tasks"><span class="nav-icon">✓</span>Tarefas e cronograma</button>
+        <button class="nav-link" data-view-link="budget"><span class="nav-icon">€</span>Orçamento</button>
+        <button class="nav-link" data-view-link="guests"><span class="nav-icon">♧</span>Convidados e RSVP</button>
+        <button class="nav-link" data-view-link="vendors"><span class="nav-icon">◇</span>Fornecedores</button>
+        <button class="nav-link" data-view-link="photographers"><span class="nav-icon">✧</span>Comparar fotógrafos</button>
+        <button class="nav-link" data-view-link="seating"><span class="nav-icon">▦</span>Mesas e lugares</button>
+        <button class="nav-link" data-view-link="messages"><span class="nav-icon">✉</span>Mensagens e convites</button>
+      </nav>
+      <div class="side-label side-label-bottom">PREFERÊNCIAS</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-view-link="backup"><span class="nav-icon">↥</span>Dados e cópias de segurança</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="privacy-dot"></span>
+        <span><strong>Privado neste dispositivo</strong><small>Sem conta nem sincronização</small></span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow" id="today-label"></div>
+          <h1 id="page-title">Painel geral</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="wedding-date"><span aria-hidden="true">♡</span> 24 jun 2028</span>
+          <button class="button button-outline button-small" data-action="export-xlsx">Exportar Excel</button>
+        </div>
+      </header>
+
+      <div class="privacy-banner" role="note">
+        <span class="privacy-icon">i</span>
+        <span>Os seus dados são guardados apenas neste navegador. Faça cópias de segurança regularmente para não os perder.</span>
+        <button class="banner-link" data-view-link="backup">Fazer cópia</button>
+      </div>
+
+      <section id="view-root" class="view-root" aria-live="polite"></section>
+
+      <footer class="app-footer">Feito com carinho para Carolina & Luiz <span>·</span> 24 de junho de 2028</footer>
+    </main>
+  </div>
+
+  <dialog id="record-dialog" class="record-dialog">
+    <form id="record-form" method="dialog">
+      <div class="dialog-heading">
+        <div><div class="eyebrow">DETALHES</div><h2 id="dialog-title">Adicionar</h2></div>
+        <button class="icon-button" type="button" aria-label="Fechar" data-action="close-dialog">×</button>
+      </div>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-outline" data-action="close-dialog">Cancelar</button>
+        <button type="submit" class="button button-primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="backup-file" class="visually-hidden" type="file" accept="application/json,.json">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 100" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="20" y1="20" x2="105" y2="85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1B8"/>
+      <stop offset=".24" stop-color="#D4AF37"/>
+      <stop offset=".48" stop-color="#FFF4C7"/>
+      <stop offset=".72" stop-color="#AA8822"/>
+      <stop offset="1" stop-color="#F3E5AB"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="26" y1="25" x2="96" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9DF"/>
+      <stop offset=".5" stop-color="#E9CA62"/>
+      <stop offset="1" stop-color="#FFF4C7"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-38 47 54)">
+    <ellipse cx="47" cy="54" rx="26" ry="38" stroke="#755B18" stroke-width="12"/>
+    <ellipse cx="47" cy="54" rx="26" ry="38" stroke="url(#gold)" stroke-width="8"/>
+    <ellipse cx="47" cy="54" rx="26" ry="38" stroke="url(#shine)" stroke-width="1.5"/>
+  </g>
+  <g transform="rotate(38 81 46)">
+    <ellipse cx="81" cy="46" rx="26" ry="38" stroke="#755B18" stroke-width="12"/>
+    <ellipse cx="81" cy="46" rx="26" ry="38" stroke="url(#gold)" stroke-width="8"/>
+    <ellipse cx="81" cy="46" rx="26" ry="38" stroke="url(#shine)" stroke-width="1.5"/>
+  </g>
+</svg>

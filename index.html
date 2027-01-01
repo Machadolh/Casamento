@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carolina & Luiz — 24 de Junho de 2028</title>
+    <meta name="description" content="Site oficial de casamento de Carolina & Luiz. Cerimônia na Capela de Santa Marta e Santo Amaro (Loureira) e celebração na Quinta da Ramila (Fátima). Confirmação de presença (RSVP) e lista de presentes.">
+    <link rel="icon" type="image/png" href="assets/LogoCLtransparente.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Leaflet CSS & JS (Mapa Interativo Funcional) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Tailwind CSS (configurado com a paleta oficial) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: {
+                            dark: '#1A4D5B',
+                            DEFAULT: '#046C78',
+                            light: '#0a8897',
+                            soft: '#e7f1f3',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8822',
+                        },
+                        sand: {
+                            DEFAULT: '#D1B394',
+                            light: '#EFE6DC',
+                            dark: '#A6825E',
+                        },
+                        cream: {
+                            DEFAULT: '#E9DECB',
+                            light: '#F8F5EE',
+                            pure: '#FFFFFF',
+                        },
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-teal-dark font-sans antialiased selection:bg-gold selection:text-teal-dark relative overflow-x-hidden">
+
+    <!-- Áudio de Fundo / Música Ambiente -->
+    <div class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-full shadow-lg border border-gold/40 transition-all hover:scale-105 cursor-pointer" id="musicToggleBtn">
+        <i data-lucide="music" class="w-4 h-4 text-gold animate-pulse"></i>
+        <span class="text-xs font-semibold tracking-wider text-teal-dark" id="musicStatusText">Música</span>
+    </div>
+
+    <!-- Barra de Navegação Superior -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-cream py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center gap-2">
+            <!-- Logotipo Oficial C & L (Esquerda) -->
+            <a href="#hero" class="navbar-brand flex items-center gap-2.5 sm:gap-3 group shrink-0 mr-3 lg:mr-6">
+                <img src="assets/LogoCLtransparente.png" alt="Logotipo C & L com ramos dourados" class="navbar-logo w-auto object-contain transition-transform group-hover:scale-105">
+                <div class="flex min-w-0 flex-col text-left">
+                    <span class="whitespace-nowrap font-serif text-sm sm:text-lg lg:text-xl font-semibold tracking-wider text-teal-dark leading-none">Carolina & Luiz</span>
+                    <span class="whitespace-nowrap text-[9px] uppercase tracking-[0.25em] text-gold-dark font-medium mt-0.5">24.06.2028</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop Centralizado com Espaçamento Rigorosamente Igual e Texto Centralizado -->
+            <nav class="hidden xl:flex items-center justify-center gap-3 lg:gap-5 xl:gap-6 text-[11px] lg:text-xs font-semibold uppercase tracking-[0.12em] lg:tracking-[0.14em] text-teal-dark/80 text-center">
+                <a href="#detalhes" class="text-center hover:text-gold transition whitespace-nowrap">Cerimônia</a>
+                <a href="#mapa" class="text-center hover:text-gold transition whitespace-nowrap">Mapa & Trajeto</a>
+                <a href="viajar.html" class="text-center hover:text-gold transition whitespace-nowrap">Viajar</a>
+                <a href="#historia" class="text-center hover:text-gold transition whitespace-nowrap">Nossa História</a>
+                <a href="#rsvp" class="text-center hover:text-gold transition whitespace-nowrap">Confirmar Presença</a>
+                <a href="#presentes" class="text-center hover:text-gold transition whitespace-nowrap">Lista de Presentes</a>
+                <a href="#recados" class="text-center hover:text-gold transition whitespace-nowrap">Recados</a>
+            </nav>
+
+            <div id="languageSwitcher" data-language-switcher class="relative hidden xl:block shrink-0">
+                <button id="languageMenuBtn" type="button" aria-label="Selecionar idioma" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-medium text-teal-dark transition hover:bg-cream/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <span id="currentLanguageLabel" class="hidden sm:inline">PT</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gold-dark"></i>
+                </button>
+                <div id="languageMenu" role="menu" aria-label="Idiomas disponíveis" class="hidden absolute right-0 top-full mt-2 w-52 overflow-hidden rounded-xl border border-cream bg-white shadow-xl">
+                    <button type="button" role="menuitem" data-language="pt" class="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-teal-dark transition hover:bg-cream/50">
+                        <span>PT</span>
+                    </button>
+                    <button type="button" role="menuitem" data-language="en" class="flex w-full items-center gap-3 px-4 py-3 text-left text-sm text-teal-dark transition hover:bg-cream/50">
+                        <span>EN</span>
+                    </button>
+                </div>
+                <span id="languageStatus" class="sr-only" aria-live="polite"></span>
+            </div>
+
+            <!-- Botão Menu Mobile -->
+            <button id="mobileMenuBtn" class="xl:hidden text-teal-dark hover:text-gold p-1" aria-label="Abrir Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Mobile -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white/95 backdrop-blur-lg border-b border-cream px-6 py-6 transition-all">
+            <nav class="flex flex-col gap-4 text-center text-sm font-semibold uppercase tracking-[0.15em] text-teal-dark">
+                <a href="#detalhes" class="py-2 hover:text-gold mobile-nav-link text-center">Cerimônia</a>
+                <a href="#mapa" class="py-2 hover:text-gold mobile-nav-link text-center">Mapa & Trajeto</a>
+                <a href="viajar.html" class="py-2 hover:text-gold mobile-nav-link text-center">Viajar</a>
+                <a href="#historia" class="py-2 hover:text-gold mobile-nav-link text-center">Nossa História</a>
+                <a href="#rsvp" class="py-2 hover:text-gold mobile-nav-link text-center">Confirmar Presença</a>
+                <a href="#presentes" class="py-2 hover:text-gold mobile-nav-link text-center">Lista de Presentes</a>
+                <a href="#recados" class="py-2 hover:text-gold mobile-nav-link text-center">Recados</a>
+            </nav>
+            <div class="mt-4 border-t border-cream pt-4 text-center">
+                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-teal-dark/70">Línguas</p>
+                <div id="mobileLanguageOptions" class="flex justify-center gap-3">
+                    <button type="button" data-language="pt" class="rounded-full border border-cream px-4 py-2 text-sm font-medium text-teal-dark transition hover:border-gold hover:text-gold-dark" aria-pressed="true">PT</button>
+                    <button type="button" data-language="en" class="rounded-full border border-cream px-4 py-2 text-sm font-medium text-teal-dark transition hover:border-gold hover:text-gold-dark" aria-pressed="false">EN</button>
+                </div>
+                <span id="mobileLanguageStatus" class="sr-only" aria-live="polite"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION COM BANNER DA CAPELA DE SANTA MARTA E SANTO AMARO -->
+    <section id="hero" class="relative pt-24 pb-16 md:pt-28 md:pb-24 px-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-gold/30 bg-teal-dark">
+                
+                <!-- Imagem do Banner Original -->
+                <div class="relative h-[680px] sm:h-[620px] md:h-[600px] w-full">
+                    <img src="assets/banner_capela.jpg" 
+                         alt="Capela de Santa Marta e Santo Amaro - Loureira" 
+                         class="w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.2]">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-teal-dark/70 via-teal-dark/20 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-teal-dark/10 via-transparent to-teal-dark/55"></div>
+                </div>
+
+                <!-- Conteúdo do Hero sobre o Banner -->
+                <div class="absolute inset-0 flex flex-col justify-end items-center text-center p-6 sm:p-10 pb-8 sm:pb-12 text-white">
+                    
+                    <!-- Monograma C & L Dourado -->
+                    <div class="mb-3 transform transition hover:scale-105 duration-300">
+                        <img src="assets/LogoCLtransparente.png" alt="Logotipo C & L com ramos dourados" class="h-28 sm:h-32 md:h-34 w-auto mx-auto object-contain drop-shadow-lg">
+                    </div>
+
+                    <div class="inline-block mb-3 px-5 py-1 rounded-full bg-teal-dark/70 backdrop-blur-md border border-gold/50 text-[11px] sm:text-xs font-semibold tracking-[0.3em] uppercase text-gold-light">
+                        Celebração do Matrimônio
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl md:text-7xl font-serif font-light text-white tracking-wide drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)] my-2">
+                        Carolina <img src="assets/aliancas.svg" alt="Alianças" class="inline-block w-14 sm:w-20 md:w-24 h-auto align-middle mx-1 sm:mx-2"> Luiz
+                    </h1>
+
+                    <p class="inline-flex max-w-full text-sm sm:text-lg font-light tracking-[0.2em] uppercase text-white mb-8 drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)] items-center justify-center gap-2 flex-wrap rounded-full border border-white/25 bg-teal-dark/70 px-4 py-2 backdrop-blur-sm">
+                        <span>24 de Junho de 2028</span>
+                        <span class="text-gold">•</span>
+                        <span>Loureira & Fátima</span>
+                    </p>
+
+                    <!-- Contador Regressivo Dourado e Petróleo -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-5 max-w-lg w-full mx-auto bg-teal-dark/80 backdrop-blur-md p-3.5 sm:p-5 rounded-2xl border border-gold/40 shadow-xl mb-6">
+                        <div class="text-center">
+                            <span id="days" class="block text-2xl sm:text-4xl font-serif font-bold text-gold">00</span>
+                            <span class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-cream/90">Dias</span>
+                        </div>
+                        <div class="text-center border-l border-gold/30">
+                            <span id="hours" class="block text-2xl sm:text-4xl font-serif font-bold text-gold">00</span>
+                            <span class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-cream/90">Horas</span>
+                        </div>
+                        <div class="text-center border-l border-gold/30">
+                            <span id="minutes" class="block text-2xl sm:text-4xl font-serif font-bold text-gold">00</span>
+                            <span class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-cream/90">Minutos</span>
+                        </div>
+                        <div class="text-center border-l border-gold/30">
+                            <span id="seconds" class="block text-2xl sm:text-4xl font-serif font-bold text-gold">00</span>
+                            <span class="text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-cream/90">Segundos</span>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação do Hero -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+                        <a href="#rsvp" class="btn-gold w-full sm:w-auto text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-full transition shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4"></i> Confirmar Presença
+                        </a>
+                        <a href="#mapa" class="w-full sm:w-auto bg-white/20 hover:bg-white/30 backdrop-blur-md text-white border border-white/50 text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-full transition flex items-center justify-center gap-2">
+                            <i data-lucide="map" class="w-4 h-4 text-gold"></i> Ver Locais no Mapa
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- O GRANDE DIA / CERIMÔNIA E QUINTA DA RAMILA -->
+    <section id="detalhes" class="py-20 px-6 max-w-6xl mx-auto border-t border-cream">
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold tracking-[0.25em] text-teal uppercase block mb-2">Programação Oficial</span>
+            <h2 class="text-4xl sm:text-5xl font-serif text-teal-dark font-normal">Cerimônia & Recepção</h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-4 mb-6"></div>
+            <p class="text-teal-dark/80 max-w-2xl mx-auto font-light leading-relaxed">
+                Reunimos todas as informações dos dois momentos mais esperados do nosso dia: a bênção matrimonial na <strong>Capela em Loureira</strong> e a celebração inesquecível na <strong>Quinta da Ramila em Fátima</strong>.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-12">
+            
+            <!-- Card 1: Cerimônia Religiosa (Capela) -->
+            <div class="bg-white rounded-3xl p-7 shadow-soft border border-sand/40 flex flex-col justify-between">
+                <div>
+                    <div class="rounded-2xl overflow-hidden border border-sand/30 shadow-inner mb-6 relative">
+                        <img src="assets/igreja_capela.jpg" alt="Capela de Santa Marta e Santo Amaro" class="w-full h-52 object-cover object-center transition duration-500 hover:scale-105">
+                        <div class="absolute bottom-3 left-3 bg-teal-dark/90 backdrop-blur-sm text-gold-light text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full border border-gold/30">
+                            11:00 Horas
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-teal mb-1">
+                        <i data-lucide="church" class="w-4 h-4 text-gold"></i>
+                        <span>Bênção do Matrimônio</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-serif text-teal-dark font-semibold mb-2">Capela de Santa Marta e Santo Amaro</h3>
+                    <p class="text-sm text-teal-dark/75 leading-relaxed mb-4">
+                        A celebração da nossa união diante de Deus e dos nossos familiares e amigos. Pedimos a gentileza de comparecer com 30 minutos de antecedência.
+                    </p>
+
+                    <div class="space-y-2.5 text-xs text-teal-dark/80 border-t border-cream pt-4">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                            <span><strong>Endereço:</strong> Largo da Capela, 2495-135 Loureira, Portugal</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="globe" class="w-4 h-4 text-gold shrink-0"></i>
+                            <span><strong>Website:</strong> <a href="https://www.facebook.com/profile.php?id=100091966603047" target="_blank" rel="noopener noreferrer" class="text-teal font-semibold hover:underline">Página no Facebook</a></span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-gold shrink-0"></i>
+                            <span><strong>Início:</strong> 11:00 (Chegada às 10:30)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-cream flex gap-3">
+                    <a href="https://maps.google.com/?q=Capela+de+Santa+Marta+e+Santo+Amaro,+Largo+da+Capela,+2495-135+Loureira" 
+                       target="_blank" rel="noopener noreferrer" 
+                       class="btn-teal flex-1 text-center text-xs uppercase tracking-wider py-3 rounded-xl transition flex items-center justify-center gap-2">
+                        <i data-lucide="navigation" class="w-4 h-4 text-gold"></i> Como Chegar à Capela
+                    </a>
+                    <button onclick="downloadCalendarEvent('cerimonia')" class="p-3 rounded-xl border border-gold/40 text-teal-dark hover:bg-gold/10 transition" title="Adicionar à agenda">
+                        <i data-lucide="calendar-plus" class="w-4 h-4 text-gold"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Festa & Recepção (Quinta da Ramila) -->
+            <div class="bg-white rounded-3xl p-7 shadow-soft border border-sand/40 flex flex-col justify-between">
+                <div>
+                    <div class="rounded-2xl overflow-hidden border border-sand/30 shadow-inner mb-6 relative">
+                        <img src="assets/quinta_ramila.jpg" alt="Quinta da Ramila - Fátima" class="w-full h-52 object-cover object-center transition duration-500 hover:scale-105">
+                        <div class="absolute bottom-3 left-3 bg-teal-dark/90 backdrop-blur-sm text-gold-light text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-full border border-gold/30">
+                            14:00 Horas
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-dark mb-1">
+                        <i data-lucide="glass-water" class="w-4 h-4 text-gold"></i>
+                        <span>Recepção & Copo d'Água</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-serif text-teal-dark font-semibold mb-2">Quinta da Ramila</h3>
+                    <p class="text-sm text-teal-dark/75 leading-relaxed mb-4">
+                        Um espaço rústico e acolhedor em Fátima onde celebraremos o nosso casamento com coquetel de boas-vindas, banquete memorável, música ao vivo e muita festa.
+                    </p>
+
+                    <div class="space-y-2.5 text-xs text-teal-dark/80 border-t border-cream pt-4">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                            <span><strong>Endereço:</strong> Estrada N.ª Sr.ª da Ortiga 65, 2495-657 Fátima, Portugal</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="globe" class="w-4 h-4 text-gold shrink-0"></i>
+                            <span><strong>Website:</strong> <a href="https://www.quintadaramila.com" target="_blank" rel="noopener noreferrer" class="text-teal font-semibold hover:underline">www.quintadaramila.com</a></span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="car" class="w-4 h-4 text-gold shrink-0"></i>
+                            <span><strong>Estacionamento:</strong> Parque privado no próprio recinto da quinta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-cream flex gap-3">
+                    <a href="https://maps.google.com/?q=Quinta+da+Ramila,+Estrada+Nossa+Senhora+da+Ortiga+65,+2495-657+Fatima" 
+                       target="_blank" rel="noopener noreferrer" 
+                       class="btn-gold flex-1 text-center text-xs uppercase tracking-wider py-3 rounded-xl transition flex items-center justify-center gap-2">
+                        <i data-lucide="navigation" class="w-4 h-4"></i> Como Chegar à Quinta
+                    </a>
+                    <a href="https://www.quintadaramila.com" target="_blank" rel="noopener noreferrer" 
+                       class="p-3 rounded-xl border border-teal/30 text-teal-dark hover:bg-teal-soft transition" title="Conhecer a Quinta da Ramila">
+                        <i data-lucide="external-link" class="w-4 h-4 text-teal"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Inspiração de Trajes -->
+        <div class="bg-gradient-to-r from-teal-dark via-[#14404c] to-teal rounded-3xl p-6 sm:p-8 text-white shadow-soft border border-gold/30">
+            <div class="mb-4">
+                <div>
+                    <h4 class="font-serif text-xl sm:text-2xl font-semibold text-white flex items-center gap-2">
+                        <i data-lucide="shirt" class="w-5 h-5 text-gold"></i> Inspiração de Trajes
+                    </h4>
+                    <p class="text-xs text-cream/90 mt-1">
+                        Sugerimos traje <strong>Passeio Completo / Fato (Terno) e Vestido Elegante</strong>.
+                    </p>
+                </div>
+            </div>
+            
+            <img src="assets/dress_code.jpg" alt="Inspiração de trajes para o casamento: esporte fino" class="w-full h-auto rounded-2xl border border-white/30 shadow-lg">
+            <p class="mt-4 text-sm text-cream/90 text-center">
+                A cor branca, assim como os tons nude e off-white, é reservada exclusivamente para a noiva. Agradecemos a compreensão e o carinho.
+            </p>
+        </div>
+    </section>
+
+    <!-- NOVO: MAPA FUNCIONAL INTERATIVO COM OS 2 PINS (CAPELA & QUINTA DA RAMILA) -->
+    <section id="mapa" class="py-16 px-6 max-w-6xl mx-auto border-t border-cream">
+        <div class="text-center mb-10">
+            <span class="text-xs font-bold tracking-[0.25em] text-teal uppercase block mb-2">Visão Geral dos Locais</span>
+            <h2 class="text-4xl sm:text-5xl font-serif text-teal-dark font-normal">Mapa & Trajeto</h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-4 mb-6"></div>
+            <p class="text-teal-dark/80 max-w-2xl mx-auto font-light leading-relaxed">
+                Explore o mapa interativo abaixo com a localização exata da <strong>Capela de Santa Marta e Santo Amaro</strong> (Loureira) e da <strong>Quinta da Ramila</strong> (Fátima).
+            </p>
+        </div>
+
+        <!-- Card do Mapa com Controles Customizados -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-soft border-2 border-gold/40 relative">
+            
+            <!-- Barra Superior do Mapa (Controles e Ações) -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4 pb-3 border-b border-cream">
+                
+                <!-- Alternador de Camada Estilo Google Maps (Mapa / Satélite) -->
+                <div class="inline-flex rounded-xl bg-teal-soft p-1 border border-teal/20" role="group">
+                    <button id="btnMapStreets" onclick="switchMapLayer('streets')" 
+                            class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition bg-white text-teal-dark shadow-sm">
+                        Mapa
+                    </button>
+                    <button id="btnMapSatellite" onclick="switchMapLayer('satellite')" 
+                            class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition text-teal-dark/70 hover:text-teal-dark">
+                        Satélite
+                    </button>
+                </div>
+
+                <!-- Legenda Rápida com Centralização com 1 Clique -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                    <button onclick="focusMapLocation('church')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-soft hover:bg-teal-light/20 text-xs font-bold text-teal-dark transition">
+                        <i data-lucide="church" class="w-3.5 h-3.5 text-gold"></i>
+                        <span>1. Capela (Loureira)</span>
+                    </button>
+                    <button onclick="focusMapLocation('quinta')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-light/50 hover:bg-gold-light text-xs font-bold text-teal-dark transition">
+                        <i data-lucide="glass-water" class="w-3.5 h-3.5 text-gold-dark"></i>
+                        <span>2. Quinta da Ramila</span>
+                    </button>
+                    <button onclick="resetMapView()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-sand/50 hover:bg-cream-pure text-xs text-teal-dark/70 transition" title="Ver os dois locais">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contêiner do Mapa Interativo Leaflet -->
+            <div id="weddingMap" class="w-full h-[450px] sm:h-[520px] rounded-2xl overflow-hidden relative z-0 border border-sand/30 shadow-inner">
+                <!-- Leaflet injeta o mapa aqui -->
+            </div>
+
+            <!-- Barra Inferior do Mapa: Informações do Trajeto -->
+            <div class="mt-4 pt-4 border-t border-cream flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-xs text-teal-dark/80">
+                    <div class="w-8 h-8 rounded-full bg-teal-soft flex items-center justify-center text-teal shrink-0">
+                        <i data-lucide="car" class="w-4 h-4 text-gold"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-teal-dark block">Trajeto entre a Capela e a Quinta da Ramila:</span>
+                        <span>Aproximadamente <strong>11 km</strong> • Cerca de <strong>12 a 15 minutos</strong> de condução tranquila.</span>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/dir/?api=1&origin=Capela+de+Santa+Marta+e+Santo+Amaro,+Largo+da+Capela,+2495-135+Loureira&destination=Quinta+da+Ramila,+Estrada+Nossa+Senhora+da+Ortiga+65,+2495-657+Fatima" 
+                   target="_blank" rel="noopener noreferrer" 
+                   class="btn-gold w-full md:w-auto text-xs uppercase tracking-wider px-6 py-3 rounded-xl transition shadow flex items-center justify-center gap-2">
+                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                    <span>Abrir Rota no Google Maps (GPS)</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NOSSA HISTÓRIA -->
+    <section id="historia" class="py-20 px-6 max-w-5xl mx-auto border-t border-cream">
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold tracking-[0.25em] text-teal uppercase block mb-2">Amor & Cumplicidade</span>
+            <h2 class="text-4xl sm:text-5xl font-serif text-teal-dark font-normal">Nossa História</h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-4 mb-6"></div>
+            <p class="text-teal-dark/80 max-w-xl mx-auto font-light leading-relaxed">
+                Cada passo, cada conversa e cada sonho compartilhado nos trouxe até aqui.
+            </p>
+        </div>
+
+        <!-- Linha do Tempo -->
+        <div class="relative border-l-2 border-sand/60 ml-4 md:ml-1/2 md:-translate-x-[1px] space-y-12">
+            
+            <!-- Ponto 1 -->
+            <div class="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center">
+                <div class="md:text-right md:pr-10">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal bg-teal-soft px-3 py-1 rounded-full mb-2">O Primeiro Olhar</span>
+                    <h3 class="text-2xl font-serif text-teal-dark font-semibold">Onde Tudo Começou</h3>
+                    <p class="text-teal-dark/75 text-sm mt-2 leading-relaxed">
+                        Um instante onde o tempo pareceu parar. Uma conexão sincera que começou com uma simples troca de olhares e floresceu no amor de nossas vidas.
+                    </p>
+                </div>
+                <div class="absolute -left-[9px] md:left-1/2 md:-translate-x-[9px] top-1 w-4 h-4 rounded-full bg-gold border-4 border-cream-pure"></div>
+                <div class="mt-4 md:mt-0 md:pl-10">
+                    <div class="rounded-2xl overflow-hidden shadow-soft border border-sand/40 max-w-sm">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="Início" class="w-full h-48 object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ponto 2 -->
+            <div class="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center">
+                <div class="order-2 md:order-1 md:pr-10 md:text-right">
+                    <div class="rounded-2xl overflow-hidden shadow-soft border border-sand/40 max-w-sm md:ml-auto">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="Viagens e Momentos" class="w-full h-48 object-cover">
+                    </div>
+                </div>
+                <div class="absolute -left-[9px] md:left-1/2 md:-translate-x-[9px] top-1 w-4 h-4 rounded-full bg-teal-dark border-4 border-cream-pure"></div>
+                <div class="order-1 md:order-2 mt-4 md:mt-0 md:pl-10">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-teal bg-teal-soft px-3 py-1 rounded-full mb-2">Companheirismo</span>
+                    <h3 class="text-2xl font-serif text-teal-dark font-semibold">Caminhando Lado a Lado</h3>
+                    <p class="text-teal-dark/75 text-sm mt-2 leading-relaxed">
+                        Anos de cumplicidade, planos para o futuro, apoio mútuo nas conquistas e a certeza de que a melhor companhia é sempre a do outro.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ponto 3 -->
+            <div class="relative pl-8 md:pl-0 md:grid md:grid-cols-2 md:gap-12 items-center">
+                <div class="md:text-right md:pr-10">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold-dark bg-gold-light/40 px-3 py-1 rounded-full mb-2">O Pedido Inesquecível</span>
+                    <h3 class="text-2xl font-serif text-teal-dark font-semibold">O Sim Mais Lindo</h3>
+                    <p class="text-teal-dark/75 text-sm mt-2 leading-relaxed">
+                        O coração acelerado, a aliança e a pergunta mais aguardada de nossas vidas, respondida com lágrimas de pura felicidade e um abraço eterno.
+                    </p>
+                </div>
+                <div class="absolute -left-[9px] md:left-1/2 md:-translate-x-[9px] top-1 w-4 h-4 rounded-full bg-gold border-4 border-cream-pure"></div>
+                <div class="mt-4 md:mt-0 md:pl-10">
+                    <div class="rounded-2xl overflow-hidden shadow-soft border border-sand/40 max-w-sm">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80" alt="O Pedido" class="w-full h-48 object-cover">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONFIRMAÇÃO DE PRESENÇA (RSVP) -->
+    <section id="rsvp" class="py-20 px-6 max-w-4xl mx-auto border-t border-cream">
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold tracking-[0.25em] text-teal uppercase block mb-2">Sua Presença é Indispensável</span>
+            <h2 class="text-4xl sm:text-5xl font-serif text-teal-dark font-normal">Confirmação de Presença</h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-4 mb-6"></div>
+            <p class="text-teal-dark/80 max-w-xl mx-auto font-light leading-relaxed">
+                Por favor, confirme a sua presença até <strong>24 de Maio de 2028</strong> para prepararmos todos os detalhes com o máximo de carinho e conforto.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-soft border border-sand/50 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <form id="rsvpForm" class="space-y-6 relative z-10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="rsvpName" class="block text-xs font-bold uppercase tracking-wider text-teal-dark mb-2">Nome Completo *</label>
+                        <input type="text" id="rsvpName" required placeholder="Ex: Luiz Machado" 
+                               class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition text-sm bg-cream-pure">
+                    </div>
+                    <div>
+                        <label for="rsvpPhone" class="block text-xs font-bold uppercase tracking-wider text-teal-dark mb-2">WhatsApp / Telemóvel *</label>
+                        <input type="tel" id="rsvpPhone" required placeholder="+351 917 594 577" 
+                               class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition text-sm bg-cream-pure">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="rsvpEmail" class="block text-xs font-bold uppercase tracking-wider text-teal-dark mb-2">E-mail (opcional)</label>
+                    <input type="email" id="rsvpEmail" placeholder="seu@email.com" 
+                           class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition text-sm bg-cream-pure">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-teal-dark mb-3">Você irá comparecer? *</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-teal/20 hover:border-teal cursor-pointer transition bg-teal-soft/40">
+                            <input type="radio" name="attending" value="yes" checked class="text-teal focus:ring-teal h-4 w-4">
+                            <span class="text-sm font-semibold text-teal-dark">Sim, com certeza estarei lá! 🎉</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-4 rounded-xl border-2 border-cream hover:border-sand cursor-pointer transition bg-cream-pure">
+                            <input type="radio" name="attending" value="no" class="text-teal focus:ring-teal h-4 w-4">
+                            <span class="text-sm font-medium text-teal-dark/70">Infelizmente não poderei ir 💔</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Acompanhantes: Adultos + Crianças + Bebês -->
+                <div id="companionsSection">
+                    <p class="text-xs font-bold uppercase tracking-wider text-teal-dark mb-4">Quantos acompanhantes?</p>
+
+                    <!-- Adultos -->
+                    <div class="mb-5 bg-teal-soft/40 rounded-2xl p-4 border border-teal/10">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <span class="text-sm font-semibold text-teal-dark">Adultos</span>
+                                <span class="text-xs text-teal-dark/60 block mt-0.5">Faixa etária: acima de 10 anos</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="changeCount('adults', -1)"
+                                    class="w-9 h-9 rounded-full border-2 border-teal/40 flex items-center justify-center text-teal-dark font-bold text-lg hover:border-teal hover:bg-teal/10 transition select-none">−</button>
+                                <span id="adultsCount" class="w-6 text-center font-bold text-teal-dark text-base">0</span>
+                                <button type="button" onclick="changeCount('adults', 1)"
+                                    class="w-9 h-9 rounded-full border-2 border-teal/40 flex items-center justify-center text-teal-dark font-bold text-lg hover:border-teal hover:bg-teal/10 transition select-none">+</button>
+                            </div>
+                        </div>
+                        <div id="adultsNames" class="space-y-2 mt-1"></div>
+                    </div>
+
+                    <!-- Crianças -->
+                    <div class="mb-5 bg-gold/5 rounded-2xl p-4 border border-gold/20">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <span class="text-sm font-semibold text-teal-dark">Crianças</span>
+                                <span class="text-xs text-teal-dark/60 block mt-0.5">Faixa etária: dos 3 aos 10 anos</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="changeCount('children', -1)"
+                                    class="w-9 h-9 rounded-full border-2 border-gold/40 flex items-center justify-center text-teal-dark font-bold text-lg hover:border-gold hover:bg-gold/10 transition select-none">−</button>
+                                <span id="childrenCount" class="w-6 text-center font-bold text-teal-dark text-base">0</span>
+                                <button type="button" onclick="changeCount('children', 1)"
+                                    class="w-9 h-9 rounded-full border-2 border-gold/40 flex items-center justify-center text-teal-dark font-bold text-lg hover:border-gold hover:bg-gold/10 transition select-none">+</button>
+                            </div>
+                        </div>
+                        <div id="childrenNames" class="space-y-2 mt-1"></div>
+                    </div>
+
+                    <!-- Bebês -->
+                    <div class="bg-cream-pure rounded-2xl p-4 border border-sand/50">
+                        <div class="flex items-center justify-between mb-2">
+                            <div>
+                                <span class="text-sm font-semibold text-teal-dark">Bebês</span>
+                                <span class="text-xs text-teal-dark/60 block mt-0.5">Faixa etária: até 2 anos</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="changeCount('babies', -1)"
+                                    class="w-9 h-9 rounded-full border-2 border-sand flex items-center justify-center text-teal-dark font-bold text-lg hover:border-gold hover:bg-gold/10 transition select-none">−</button>
+                                <span id="babiesCount" class="w-6 text-center font-bold text-teal-dark text-base">0</span>
+                                <button type="button" onclick="changeCount('babies', 1)"
+                                    class="w-9 h-9 rounded-full border-2 border-sand flex items-center justify-center text-teal-dark font-bold text-lg hover:border-gold hover:bg-gold/10 transition select-none">+</button>
+                            </div>
+                        </div>
+                        <div id="babiesNames" class="space-y-2 mt-1"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="rsvpDiet" class="block text-xs font-bold uppercase tracking-wider text-teal-dark mb-2">Restrições alimentares ou alergias?</label>
+                    <input type="text" id="rsvpDiet" placeholder="Ex: Vegetariano, vegano, sem glúten, sem lactose..." 
+                               class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition text-sm bg-cream-pure">
+                </div>
+
+                <div>
+                    <label for="rsvpMessage" class="block text-xs font-bold uppercase tracking-wider text-teal-dark mb-2">Mensagem para os noivos (opcional)</label>
+                    <textarea id="rsvpMessage" rows="3" placeholder="Deixe seus votos de carinho para Carolina & Luiz..." 
+                              class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none transition text-sm bg-cream-pure"></textarea>
+                </div>
+
+                <button type="submit" id="rsvpSubmitBtn" 
+                        class="btn-teal w-full text-xs uppercase tracking-[0.2em] py-4 rounded-xl transition shadow-md flex items-center justify-center gap-2 font-semibold">
+                    <i data-lucide="send" class="w-4 h-4 text-gold"></i> Enviar Confirmação de Presença
+                </button>
+            </form>
+
+            <!-- Mensagem de Sucesso -->
+            <div id="rsvpSuccess" class="hidden text-center py-10">
+                <div class="w-16 h-16 bg-teal-soft rounded-full flex items-center justify-center text-teal mx-auto mb-4 border border-teal/30">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-3xl font-serif text-teal-dark font-semibold mb-2">Presença Confirmada!</h3>
+                <p class="text-teal-dark/80 text-sm max-w-md mx-auto mb-6" id="rsvpSuccessText">
+                    Muito obrigado! Seu nome foi registrado com sucesso. Estamos ansiosos para celebrar este momento inesquecível com você em Loureira e na Quinta da Ramila!
+                </p>
+                <button onclick="resetRsvpForm()" class="text-xs uppercase tracking-wider text-teal font-semibold hover:underline">
+                    Enviar outra confirmação
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LISTA DE PRESENTES / COTAS DE LUA DE MEL -->
+    <section id="presentes" class="py-20 px-6 max-w-6xl mx-auto border-t border-cream">
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold tracking-[0.25em] text-teal uppercase block mb-2">Generosidade & Mimos</span>
+            <h2 class="text-4xl sm:text-5xl font-serif text-teal-dark font-normal">Lista de Presentes</h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-4 mb-6"></div>
+            <p class="text-teal-dark/80 max-w-xl mx-auto font-light leading-relaxed">
+                A sua bênção e presença são nossos maiores presentes! Para quem desejar nos presentear, criamos uma lista simbólica para nossa Lua de Mel e montagem do lar.
+            </p>
+        </div>
+
+        <!-- Grid de Cotas Simbólicas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Cota 1: Presente Direto via Pix -->
+            <div class="bg-white border-2 border-gold/40 rounded-3xl p-6 text-center shadow-card-hover relative overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="relative flex items-center justify-center mb-3 h-12">
+                        <div class="absolute left-0 top-0 w-10 h-10 rounded-xl bg-teal-soft flex items-center justify-center text-teal">
+                            <i data-lucide="coffee" class="w-5 h-5"></i>
+                        </div>
+                        <img src="assets/pix.png" alt="Logo Pix" class="h-9 w-auto object-contain transition-transform hover:scale-105 duration-300">
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl text-teal-dark font-semibold mb-1">Presente Direto via Pix</h3>
+                    <p class="text-xs text-teal-dark/70 mb-4 leading-relaxed">
+                        Para transferências instantâneas a partir do Brasil (qualquer banco):
+                    </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-cream pt-4">
+                    <span class="font-serif text-xl text-teal font-bold">Valor Livre</span>
+                    <button onclick="openGiftModal('Presente Direto via Pix', 'Valor Livre')" class="btn-gold px-4 py-2 rounded-full text-xs uppercase tracking-wider transition">
+                        Presentear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cota 2 -->
+            <div class="bg-white border border-sand/40 rounded-3xl p-6 flex flex-col justify-between shadow-card-hover">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-teal-soft flex items-center justify-center text-teal mb-4">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif text-xl text-teal-dark font-semibold mb-1">Jantar Romântico</h4>
+                    <p class="text-xs text-teal-dark/70 mb-4">Uma noite à luz de velas para brindar o nosso amor.</p>
+                </div>
+                <div class="flex items-center justify-between border-t border-cream pt-4">
+                    <span class="font-serif text-2xl text-gold font-bold">50 €</span>
+                    <button onclick="openGiftModal('Jantar Romântico', '50,00 €')" class="btn-teal px-4 py-2 rounded-full text-xs uppercase tracking-wider transition">
+                        Presentear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cota 3 -->
+            <div class="bg-white border border-sand/40 rounded-3xl p-6 flex flex-col justify-between shadow-card-hover">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-teal-soft flex items-center justify-center text-teal mb-4">
+                        <i data-lucide="wine" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif text-xl text-teal-dark font-semibold mb-1">Dia de SPA</h4>
+                    <p class="text-xs text-teal-dark/70 mb-4">Para relaxar e revigorar as energias após um dia incrível de comemoração.</p>
+                </div>
+                <div class="flex items-center justify-between border-t border-cream pt-4">
+                    <span class="font-serif text-2xl text-gold font-bold">100 €</span>
+                    <button onclick="openGiftModal('Dia de SPA', '100,00 €')" class="btn-teal px-4 py-2 rounded-full text-xs uppercase tracking-wider transition">
+                        Presentear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cota 4 -->
+            <div class="bg-white border border-sand/40 rounded-3xl p-6 flex flex-col justify-between shadow-card-hover">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-teal-soft flex items-center justify-center text-teal mb-4">
+                        <i data-lucide="plane" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif text-xl text-teal-dark font-semibold mb-1">Viagem de Lua de Mel</h4>
+                    <p class="text-xs text-teal-dark/70 mb-4">Começar a vida a dois com uma viagem dos sonhos.</p>
+                </div>
+                <div class="flex items-center justify-between border-t border-cream pt-4">
+                    <span class="font-serif text-2xl text-gold font-bold">200 €</span>
+                    <button onclick="openGiftModal('Viagem de Lua de Mel', '200,00 €')" class="btn-teal px-4 py-2 rounded-full text-xs uppercase tracking-wider transition">
+                        Presentear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cota 5 -->
+            <div class="bg-white border border-sand/40 rounded-3xl p-6 flex flex-col justify-between shadow-card-hover">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-teal-soft flex items-center justify-center text-teal mb-4">
+                        <i data-lucide="armchair" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-serif text-xl text-teal-dark font-semibold mb-1">Ajuda para o Novo Lar</h4>
+                    <p class="text-xs text-teal-dark/70 mb-4">Um aconchego para montar e mobiliar o nosso cantinho.</p>
+                </div>
+                <div class="flex items-center justify-between border-t border-cream pt-4">
+                    <span class="font-serif text-2xl text-gold font-bold">500 €</span>
+                    <button onclick="openGiftModal('Ajuda para o Novo Lar', '500,00 €')" class="btn-teal px-4 py-2 rounded-full text-xs uppercase tracking-wider transition">
+                        Presentear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cota 6: Presente Direto via MB Way -->
+            <div class="bg-white border-2 border-gold/40 rounded-3xl p-6 text-center shadow-card-hover relative overflow-hidden flex flex-col justify-between">
+                <div>
+                    <div class="relative flex items-center justify-center mb-3 h-12">
+                        <div class="absolute left-0 top-0 w-10 h-10 rounded-xl bg-teal-soft flex items-center justify-center text-teal">
+                            <i data-lucide="heart" class="w-5 h-5"></i>
+                        </div>
+                        <img src="assets/mbway.png" alt="Logo MB WAY" class="h-10 w-auto object-contain transition-transform hover:scale-105 duration-300">
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl text-teal-dark font-semibold mb-1">Presente Direto via MB Way</h3>
+                    <p class="text-xs text-teal-dark/70 mb-4 leading-relaxed">
+                        Para transferências rápidas e seguras através da aplicação MB WAY em Portugal:
+                    </p>
+                </div>
+                <div class="flex items-center justify-between border-t border-cream pt-4">
+                    <span class="font-serif text-xl text-teal font-bold">Valor Livre</span>
+                    <button onclick="openGiftModal('Presente Direto via MB Way', 'Valor Livre')" class="btn-gold px-4 py-2 rounded-full text-xs uppercase tracking-wider transition">
+                        Presentear
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MURAL DE RECADOS -->
+    <section id="recados" class="py-20 px-6 max-w-4xl mx-auto border-t border-cream">
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold tracking-[0.25em] text-teal uppercase block mb-2">Votos dos Convidados</span>
+            <h2 class="text-4xl sm:text-5xl font-serif text-teal-dark font-normal">Mural de Carinho</h2>
+            <div class="w-20 h-0.5 bg-gold mx-auto mt-4 mb-6"></div>
+            <p class="text-teal-dark/80 max-w-xl mx-auto font-light leading-relaxed">
+                Deixe uma mensagem amorosa ou votos sinceros para Carolina & Luiz guardarem para sempre.
+            </p>
+        </div>
+
+        <!-- Formulário de Recado -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand/40 shadow-soft mb-12">
+            <form id="guestbookForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="guestbookName" required placeholder="Seu nome ou casal" 
+                           class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none text-sm bg-cream-pure">
+                    <input type="text" id="guestbookRelation" placeholder="Parentesco ou Amigo (ex: Padrinho / Amiga da Noiva)" 
+                           class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none text-sm bg-cream-pure">
+                </div>
+                <textarea id="guestbookMsg" rows="3" required placeholder="Escreva a sua mensagem..." 
+                          class="w-full px-4 py-3 rounded-xl border border-cream focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none text-sm bg-cream-pure"></textarea>
+                
+                <button type="submit" class="btn-teal w-full sm:w-auto px-6 py-3 text-xs uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2 font-semibold">
+                    <i data-lucide="send" class="w-4 h-4 text-gold"></i> Publicar Recado
+                </button>
+            </form>
+        </div>
+
+        <!-- Lista de Recados -->
+        <div id="guestbookList" class="space-y-4">
+            <!-- Inserido dinamicamente via JS -->
+        </div>
+    </section>
+
+    <!-- FOOTER COM O MONOGRAMA OFICIAL -->
+    <footer class="py-8 sm:py-10 bg-teal-dark text-white px-6 border-t-2 border-gold/40">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div class="text-center">
+                <img src="assets/LogoCLtransparente_gold.png" alt="Logotipo Carolina & Luiz em dourado com ramos dourados" class="h-24 sm:h-28 w-auto mx-auto mb-2 object-contain drop-shadow-md">
+                <p class="font-serif text-2xl text-gold-light mb-1">Carolina & Luiz</p>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-cream/80 mb-4">24 de Junho de 2028 • Loureira & Fátima</p>
+                <div class="w-12 h-0.5 bg-gold/50 mx-auto mb-4"></div>
+                <p class="text-sm sm:text-base font-light text-cream/90 italic max-w-lg mx-auto font-serif leading-relaxed mb-1">
+                    "O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha."
+                </p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold-light/90 font-medium mb-4">
+                    (1 Coríntios 13:4)
+                </p>
+                <p class="text-[10px] text-cream/50">
+                    Capela de Santa Marta e Santo Amaro (Loureira) • Quinta da Ramila (Fátima)
+                </p>
+            </div>
+
+            <div class="w-full max-w-md mx-auto">
+                <h2 class="font-serif text-xl text-gold-light text-center mb-4">Redes sociais</h2>
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                        <p class="font-serif text-lg text-cream sm:w-20 sm:shrink-0">Carolina</p>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="https://www.facebook.com/profile.php?id=100000821142174" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Carolina" title="Facebook da Carolina" class="inline-flex items-center gap-2 rounded-full border border-gold/30 px-3 py-2 text-xs text-cream/90 transition-colors hover:bg-white/10 hover:text-gold-light">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>
+                                Facebook
+                            </a>
+                            <a href="https://www.instagram.com/carolina_pcn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Carolina" title="Instagram da Carolina" class="inline-flex items-center gap-2 rounded-full border border-gold/30 px-3 py-2 text-xs text-cream/90 transition-colors hover:bg-white/10 hover:text-gold-light">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill-current stroke-none"/></svg>
+                                Instagram
+                            </a>
+                            <a href="https://wa.me/351914523561" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Carolina: +351 914 523 561" title="WhatsApp da Carolina: +351 914 523 561" class="inline-flex items-center gap-2 rounded-full border border-gold/30 px-3 py-2 text-xs text-cream/90 transition-colors hover:bg-white/10 hover:text-gold-light">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 8.5c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.6-.5c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.5.2-1.2.3-2.1 0-1-.3-2.2-1-3.3-2.1-1.1-1.1-1.8-2.3-2.1-3.3-.3-.9-.2-1.6 0-2.1Z"/></svg>
+                                WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                        <p class="font-serif text-lg text-cream sm:w-20 sm:shrink-0">Luiz</p>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="https://www.facebook.com/luiz.machado.henrique" target="_blank" rel="noopener noreferrer" aria-label="Facebook do Luiz" title="Facebook do Luiz" class="inline-flex items-center gap-2 rounded-full border border-gold/30 px-3 py-2 text-xs text-cream/90 transition-colors hover:bg-white/10 hover:text-gold-light">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/></svg>
+                                Facebook
+                            </a>
+                            <a href="https://www.instagram.com/luiz.machado.henrique/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Luiz" title="Instagram do Luiz" class="inline-flex items-center gap-2 rounded-full border border-gold/30 px-3 py-2 text-xs text-cream/90 transition-colors hover:bg-white/10 hover:text-gold-light">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill-current stroke-none"/></svg>
+                                Instagram
+                            </a>
+                            <a href="https://wa.me/351917594577" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp do Luiz: +351 917 594 577" title="WhatsApp do Luiz: +351 917 594 577" class="inline-flex items-center gap-2 rounded-full border border-gold/30 px-3 py-2 text-xs text-cream/90 transition-colors hover:bg-white/10 hover:text-gold-light">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 8.5c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.6-.5c.2-.2.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.5.2-1.2.3-2.1 0-1-.3-2.2-1-3.3-2.1-1.1-1.1-1.8-2.3-2.1-3.3-.3-.9-.2-1.6 0-2.1Z"/></svg>
+                                WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="md:col-span-2 text-center text-[10px] text-cream/50 mt-1">
+                Site criado por Luiz Henrique Machado - Geógrafo
+            </p>
+        </div>
+    </footer>
+
+    <button id="backToTopBtn" type="button" aria-label="Voltar ao topo do site" aria-hidden="true" tabindex="-1" class="fixed bottom-24 right-6 z-30 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/95 px-4 py-3 text-[10px] font-medium uppercase tracking-[0.18em] text-teal-dark shadow-lg backdrop-blur transition-all duration-300 hover:border-gold hover:text-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold opacity-0 translate-y-3 pointer-events-none">
+        <i data-lucide="chevron-up" class="w-4 h-4 text-gold-dark"></i>
+        Voltar ao topo
+    </button>
+
+    <!-- MODAL DE PRESENTE / MB WAY & PIX -->
+    <div id="giftModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-gold/30 text-center relative animate-fade-in">
+            <button onclick="closeGiftModal()" class="absolute top-4 right-4 text-teal-dark/50 hover:text-teal-dark p-1">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <h3 class="font-serif text-2xl text-teal-dark font-semibold mb-1" id="giftModalTitle">Presentear Cota</h3>
+            <p class="text-base font-bold text-gold-dark mb-4" id="giftModalValue">50,00 €</p>
+            
+            <p class="text-xs text-teal-dark/80 mb-3">
+                Escolha o método mais conveniente para a sua contribuição:
+            </p>
+
+            <!-- Opção 1: MB WAY -->
+            <div class="bg-cream-pure p-3 rounded-2xl border border-sand/50 flex items-center justify-between gap-2 mb-3 shadow-inner">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                    <img src="assets/mbway.png" alt="MB WAY" class="h-6 w-auto object-contain shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-teal-dark/50 block">MB WAY</span>
+                        <span class="font-mono text-xs font-bold text-teal-dark block truncate">+351 917 594 577</span>
+                    </div>
+                </div>
+                <button onclick="copyMbWayFromModal()" class="btn-teal text-xs px-3 py-1.5 rounded-lg transition shrink-0 font-semibold">
+                    Copiar
+                </button>
+            </div>
+
+            <!-- Opção 2: Pix -->
+            <div class="bg-cream-pure p-3 rounded-2xl border border-sand/50 flex items-center justify-between gap-2 mb-4 shadow-inner">
+                <div class="flex items-center gap-2.5 text-left min-w-0">
+                    <img src="assets/pix.png" alt="Pix" class="h-5 w-auto object-contain shrink-0">
+                    <div class="min-w-0">
+                        <span class="text-[9px] font-bold uppercase tracking-wider text-teal-dark/50 block">Chave Pix</span>
+                        <span class="font-mono text-xs font-bold text-teal-dark block truncate">luiz.machado.henrique@gmail.com</span>
+                    </div>
+                </div>
+                <button onclick="copyPixFromModal()" class="btn-teal text-xs px-3 py-1.5 rounded-lg transition shrink-0 font-semibold">
+                    Copiar
+                </button>
+            </div>
+
+            <!-- QR Codes: MB WAY & Pix -->
+            <p class="text-xs text-teal-dark/80 mb-3">Aponte sua câmera para o QR Code MB Way ou use sua APP do banco para QR Code PIX:</p>
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-cream-pure p-3 rounded-2xl border border-sand/50 flex flex-col items-center gap-2">
+                    <img src="assets/qrcode_mbway.svg" alt="QR Code MB WAY" class="w-full max-w-[140px] aspect-square bg-white rounded-lg p-1">
+                    <img src="assets/mbway.png" alt="MB WAY" class="h-5 w-auto object-contain">
+                </div>
+                <div class="bg-cream-pure p-3 rounded-2xl border border-sand/50 flex flex-col items-center gap-2">
+                    <img src="assets/qrcode_pix.svg" alt="QR Code Pix" class="w-full max-w-[140px] aspect-square bg-white rounded-lg p-1">
+                    <img src="assets/pix.png" alt="Pix" class="h-5 w-auto object-contain">
+                </div>
+            </div>
+
+            <button onclick="confirmGiftModal()" class="btn-gold w-full text-xs uppercase tracking-wider py-3.5 rounded-xl transition font-semibold">
+                Já enviei o presente!
+            </button>
+        </div>
+    </div>
+
+    <div id="google_translate_element" class="google-translate-host" aria-hidden="true"></div>
+    <script src="script.js"></script>
+    <script>
+        window.googleTranslateElementInit = function () {
+            new google.translate.TranslateElement({
+                pageLanguage: 'pt',
+                includedLanguages: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+
+            if (window.applyWeddingLanguage) {
+                window.applyWeddingLanguage();
+            }
+        };
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async onerror="window.dispatchEvent(new Event('googletranslateerror'))"></script>
+</body>
+</html>
